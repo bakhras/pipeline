@@ -80,6 +80,21 @@ This evaluation demonstrates the practical scalability of the workflow: hundreds
 
 For applications in which atomic-level structural accuracy is the primary endpoint, users should perform target-specific validation using experimentally determined structures when available, external model-quality metrics, or comparison with alternative structure-prediction methods.
 
+The pipeline has been used in Dali Sun's group (North Dakota State University, now
+University of Denver) as part of their NCI-funded research (R03CA252783,
+R21CA270748) on the protein structure of tumor-derived extracellular vesicles (EVs).
+This line of work showed that proteins carried by pancreatic-cancer EVs are richer
+in β-sheet structure than those from non-malignant cells (Rasuleva et al. 2021,
+ACS Sensors, https://doi.org/10.1021/acssensors.1c02022), and was extended in
+Akinlalu et al. 2024 (The Innovation, https://doi.org/10.1016/j.xinn.2024.100626)
+and Akinlalu et al. 2025 (ACS Nano, https://doi.org/10.1021/acsnano.5c10607). Those
+studies estimated β-sheet content from UniProt annotations and sequence-based
+prediction; our pipeline takes the protein accessions from EV proteomics and
+generates template-based 3D models with ProMod3, from which DSSP-derived β-sheet
+content is calculated. Within the group, it has been used to process a set of 840
+EV proteins on the NDSU CCAST cluster (~16 h in total, ~1 min 14 s per protein),
+producing structural models and β-sheet descriptors for downstream analysis.
+
 # Limitations
 
 The pipeline depends on the availability and quality of homologous template structures. Proteins with low template coverage, intrinsically disordered regions, unusual domains, or weak homologs may yield unreliable models or no model. Runtime and output quality are also affected by protein length, database completeness, storage performance, and network availability during setup or sequence and template retrieval.
